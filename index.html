@@ -5826,6 +5826,7 @@ function status(){return{mode,foreign};}function adopt(s){if(valid(s)){memory=co
 w.EMLVStorage=Object.freeze({configure,fresh,read,save,status,adopt,reset,valid});})(window);
 </script><script>/* Harness EMLV v1 : moteur commun étudiant / enseignant ; contenu centralisé. */
 (function(w,d){'use strict';
+w.EMLVNommer('c1-bilan',w.EMLV_CONTENT.coursePages);
 const C=w.EMLV_CONTENT,V=w.EMLVValidation,S=w.EMLVStorage,T=d.documentElement.dataset.mode==='teacher',main=d.getElementById('main'),nav=d.getElementById('activity-nav'),notice=d.getElementById('notice'),colors=['#126e73','#527849','#9c632c','#566f98','#80618a','#a54d3e'];const all=[...C.activities,...C.bonuses];S.configure(C.storageKey,C.appId);let state,corrupt=false,conflict=false,lastRenderedRoute=null;
 try{state=T?S.fresh():(S.read()||S.fresh());}catch(err){corrupt=true;state=S.fresh();}
 const clone=x=>JSON.parse(JSON.stringify(x)),e=(tag,text,cls)=>{const n=d.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n;},p=(t,c)=>e('p',t,c),h=(t,n=2)=>e('h'+n,t),fmt=x=>typeof x==='number'?x.toLocaleString('fr-FR',{maximumFractionDigits:6}):x,append=(node,...kids)=>{kids.flat().filter(Boolean).forEach(x=>node.append(x));return node;};
